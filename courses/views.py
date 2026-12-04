@@ -1,7 +1,10 @@
 
+import asyncio
+
 from django.urls import reverse_lazy, reverse
 from django.shortcuts import get_object_or_404
-from django.http import HttpResponseRedirect
+from django.http import HttpResponseRedirect, JsonResponse
+from django.views import View
 from django.views.generic import (
     ListView,
     DetailView,
@@ -144,3 +147,23 @@ class EnrollmentCreateView(
                 kwargs={'pk': course.pk}
             )
         )
+
+
+class CourseStatisticsView(View):
+
+    async def get(self, request, *args, **kwargs):
+        await asyncio.sleep(0)
+
+        published_courses = await Course.objects.filter(
+            is_published=True
+        ).acount()
+
+        total_enrollments = await Enrollment.objects.filter(
+            course__is_published=True
+        ).acount()
+
+        return JsonResponse({
+            'published_courses': published_courses,
+            'total_enrollments': total_enrollments,
+            'message': 'Statistics generated asynchronously.',
+        })

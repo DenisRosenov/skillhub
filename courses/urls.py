@@ -8,6 +8,7 @@ from .views import (
     CourseUpdateView,
     CourseDeleteView,
     EnrollmentCreateView,
+    CourseStatisticsView,
 )
 
 from .api_views import CourseListAPIView
@@ -19,15 +20,21 @@ urlpatterns = [
     path('api/', CourseListAPIView.as_view(), name='course-api'),
 
     path(
-        '<int:pk>/',
-        CourseDetailView.as_view(),
-        name='course-detail'
+        'statistics/',
+        CourseStatisticsView.as_view(),
+        name='course-statistics'
     ),
 
     path(
         'create/',
         CourseCreateView.as_view(),
         name='course-create'
+    ),
+
+    path(
+        '<int:pk>/',
+        CourseDetailView.as_view(),
+        name='course-detail'
     ),
 
     path(

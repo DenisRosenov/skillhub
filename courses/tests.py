@@ -153,3 +153,58 @@ class CourseViewTests(TestCase):
         response = self.client.get(reverse('course-create'))
 
         self.assertEqual(response.status_code, 302)
+
+
+class AsyncCourseStatisticsTests(TestCase):
+
+    def setUp(self):
+        self.instructor = User.objects.create_user(
+            username='async_instructor',
+            email='async@example.com',
+            password='TestPassword123!'
+        )
+
+        self.course = Course.objects.create(
+            title='Async Python Course',
+            description='A course for async testing.',
+            instructor=self.instructor,
+            is_published=True
+        )
+
+        self.student = User.objects.create_user(
+            username='async_student',
+            email='student_async@example.com',
+            password='TestPassword123!'
+        )
+
+        Enrollment.objects.create(
+            student=self.student,
+            course=self.course
+        )
+
+    async def test_statistics_endpoint_returns_200(self):
+        response = await self.async_client.get(
+            reverse('course-statistics')
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+    async def test_statistics_returns_correct_counts(self):
+        response = await self.async_client.get(
+            reverse('course-statistics')
+        )
+
+        data = response.json()
+
+        self.assertEqual(data['published_courses'], 1)
+        self.assertEqual(data['total_enrollments'], 1)
+
+    async def test_statistics_returns_confirmation_message(self):
+        response = await self.async_client.get(
+            reverse('course-statistics')
+        )
+
+        self.assertEqual(
+            response.json()['message'],
+            'Statistics generated asynchronously.'
+        )

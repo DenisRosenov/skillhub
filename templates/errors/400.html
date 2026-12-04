@@ -1,0 +1,20 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Bad Request | SkillHub{% endblock %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <h1 class="display-1 fw-bold text-warning">400</h1>
+    <h2 class="mb-3">Bad Request</h2>
+
+    <p class="lead text-muted mb-4">
+        The server could not understand your request.
+        Please check your input and try again.
+    </p>
+
+    <a href="{% url 'home' %}" class="btn btn-primary btn-lg">
+        Back to Home
+    </a>
+</div>
+{% endblock %}

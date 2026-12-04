@@ -1,0 +1,20 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Access Denied | SkillHub{% endblock %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <h1 class="display-1 fw-bold text-danger">403</h1>
+    <h2 class="mb-3">Access Denied</h2>
+
+    <p class="lead text-muted mb-4">
+        Sorry! You do not have permission to access this page.
+        Please log in with an authorized account.
+    </p>
+
+    <a href="{% url 'home' %}" class="btn btn-primary btn-lg">
+        Back to Home
+    </a>
+</div>
+{% endblock %}
