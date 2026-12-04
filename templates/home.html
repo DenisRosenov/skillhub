@@ -1,0 +1,75 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | SkillHub{% endblock %}
+
+{% block content %}
+
+<section class="py-5 text-center">
+    <div class="container">
+
+        <h1 class="display-4 fw-bold">
+            Welcome to SkillHub!
+        </h1>
+
+        <p class="lead text-secondary mt-3">
+            Discover new skills, learn from experts
+            and share your knowledge with the world.
+        </p>
+
+        <div class="mt-4">
+            <a href="/courses/" class="btn btn-primary btn-lg">
+                Explore Courses
+            </a>
+
+            <a href="/accounts/register/" class="btn btn-outline-dark btn-lg ms-2">
+                Join SkillHub
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="row text-center g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3>Learn</h3>
+                    <p class="text-secondary">
+                        Explore educational courses and develop
+                        valuable new skills.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3>Teach</h3>
+                    <p class="text-secondary">
+                        Share your knowledge and create
+                        courses for other learners.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body p-4">
+                    <h3>Connect</h3>
+                    <p class="text-secondary">
+                        Join discussions, exchange ideas
+                        and learn together.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
