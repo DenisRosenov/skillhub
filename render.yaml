@@ -1,0 +1,27 @@
+
+databases:
+  - name: skillhub-db
+    databaseName: skillhub
+    user: skillhub
+    plan: free
+    region: frankfurt
+
+services:
+  - type: web
+    name: skillhub
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: "./build.sh"
+    startCommand: "python -m gunicorn config.asgi:application -k uvicorn.workers.UvicornWorker"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: skillhub-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: WEB_CONCURRENCY
+        value: "4"
