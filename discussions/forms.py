@@ -21,6 +21,11 @@ class DiscussionForm(forms.ModelForm):
             'content': 'Your question or discussion',
         }
 
+        help_texts = {
+            'title': 'Use at least 5 characters.',
+            'content': 'Explain your question or topic clearly.',
+        }
+
         widgets = {
             'course': forms.Select(attrs={
                 'class': 'form-select'
@@ -39,14 +44,24 @@ class DiscussionForm(forms.ModelForm):
         }
 
     def clean_title(self):
-        title = self.cleaned_data['title']
+        title = self.cleaned_data['title'].strip()
 
-        if len(title.strip()) < 5:
+        if len(title) < 5:
             raise forms.ValidationError(
                 'The title must contain at least 5 characters.'
             )
 
-        return title.strip()
+        return title
+
+    def clean_content(self):
+        content = self.cleaned_data['content'].strip()
+
+        if not content:
+            raise forms.ValidationError(
+                'Discussion content cannot be empty.'
+            )
+
+        return content
 
 
 class CommentForm(forms.ModelForm):
@@ -62,6 +77,10 @@ class CommentForm(forms.ModelForm):
             'content': 'Your comment',
         }
 
+        help_texts = {
+            'content': 'Share a helpful response with the community.',
+        }
+
         widgets = {
             'content': forms.Textarea(attrs={
                 'class': 'form-control',
@@ -71,11 +90,11 @@ class CommentForm(forms.ModelForm):
         }
 
     def clean_content(self):
-        content = self.cleaned_data['content']
+        content = self.cleaned_data['content'].strip()
 
-        if len(content.strip()) < 2:
+        if len(content) < 2:
             raise forms.ValidationError(
                 'Your comment must contain at least 2 characters.'
             )
 
-        return content.strip()
+        return content

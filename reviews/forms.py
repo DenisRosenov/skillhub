@@ -1,4 +1,5 @@
 
+
 from django import forms
 
 from .models import Review
@@ -37,11 +38,11 @@ class ReviewForm(forms.ModelForm):
         }
 
     def clean_comment(self):
-        comment = self.cleaned_data['comment']
+        comment = self.cleaned_data['comment'].strip()
 
-        if len(comment.strip()) < 10:
+        if len(comment) < 10:
             raise forms.ValidationError(
                 'Your review must contain at least 10 characters.'
             )
 
-        return comment.strip()
+        return comment
