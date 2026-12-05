@@ -58,60 +58,70 @@
 
             <div class="collapse navbar-collapse" id="mainNavbar">
 
-<ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto">
 
-    <li class="nav-item">
-        <a class="nav-link" href="/">Home</a>
-    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
 
-    <li class="nav-item">
-        <a class="nav-link" href="/courses/">Courses</a>
-    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/courses/">Courses</a>
+                    </li>
 
-   {% if user.is_authenticated %}
-    <li class="nav-item">
-        <span class="nav-link">Hello, {{ user.username }}!</span>
-    </li>
-    {% if perms.courses.add_course or user.is_superuser %}
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'course-create' %}">
-            Create Course
-        </a>
-    </li>
-{% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'discussion-list' %}">
+                            Discussions
+                        </a>
+                    </li>
 
-    <li class="nav-item">
-        <a class="nav-link" href="{% url 'profile' %}">
-            My Profile
-        </a>
-    </li>
+                    {% if user.is_authenticated %}
 
-    <li class="nav-item">
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="nav-link btn btn-link">
-                Logout
-            </button>
-        </form>
-    </li>
+                        <li class="nav-item">
+                            <span class="nav-link">
+                                Hello, {{ user.username }}!
+                            </span>
+                        </li>
 
-    {% else %}
+                        {% if perms.courses.add_course or user.is_superuser %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'course-create' %}">
+                                    Create Course
+                                </a>
+                            </li>
+                        {% endif %}
 
-        <li class="nav-item">
-            <a class="nav-link" href="{% url 'login' %}">
-                Login
-            </a>
-        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'profile' %}">
+                                My Profile
+                            </a>
+                        </li>
 
-        <li class="nav-item">
-            <a class="nav-link" href="{% url 'register' %}">
-                Register
-            </a>
-        </li>
+                        <li class="nav-item">
+                            <form method="post" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link btn btn-link">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
 
-    {% endif %}
+                    {% else %}
 
-</ul>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'login' %}">
+                                Login
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'register' %}">
+                                Register
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                </ul>
 
             </div>
 
