@@ -1,5 +1,6 @@
 
 {% extends 'base.html' %}
+{% load course_extras %}
 
 {% block title %}Courses | SkillHub{% endblock %}
 
@@ -27,13 +28,13 @@
                 <div class="card-body">
 
                     <h5 class="card-title">
-    <a
-        href="{% url 'course-detail' course.pk %}"
-        class="text-decoration-none text-dark"
-    >
-        {{ course.title }}
-    </a>
-</h5>
+                        <a
+                            href="{% url 'course-detail' course.pk %}"
+                            class="text-decoration-none text-dark"
+                        >
+                            {{ course.title }}
+                        </a>
+                    </h5>
 
                     <p class="text-secondary">
                         {{ course.description|truncatewords:20 }}
@@ -51,7 +52,7 @@
 
                     <p>
                         <strong>Price:</strong>
-                        {{ course.price }} €
+                        {{ course.price|currency_bg }}
                     </p>
 
                     {% if course.category %}
