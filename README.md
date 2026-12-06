@@ -1,4 +1,3 @@
-
 # SkillHub – Online Learning Platform
 
 SkillHub is a Django-based online learning platform where users can discover courses, enroll in learning programs, participate in discussions, and share reviews.
@@ -10,8 +9,8 @@ The project was developed as part of the SoftUni Django Advanced course project.
 ### User Accounts
 - Custom Django User model.
 - User registration, login, and logout.
-- User profile with profile picture and biography.
-- Profile editing.
+- User profiles with profile pictures and biographies.
+- Profile editing and validation.
 - Role-based access through Django groups.
 
 ### Courses
@@ -41,13 +40,15 @@ The project was developed as part of the SoftUni Django Advanced course project.
 - Prevent duplicate reviews by the same user for the same course.
 
 ### REST API
-- Course listing API endpoint.
+- Course listing and creation API endpoint.
 - Django REST Framework serializers.
 - Model-based API permissions.
 - Read-only access for anonymous users.
 
 ### Additional Features
 - Asynchronous course statistics endpoint using Django async views and asyncio.
+- Custom Django template filter for currency formatting.
+- Reusable partial templates for messages.
 - Custom error pages (400, 403, 404, 500).
 - Responsive Bootstrap interface.
 - Automated tests.
@@ -57,25 +58,42 @@ The project was developed as part of the SoftUni Django Advanced course project.
 - Python
 - Django
 - Django REST Framework
-- SQLite (development database)
+- SQLite (local development)
+- PostgreSQL (production)
 - HTML5
 - CSS3
 - Bootstrap 5
-- Git and GitHub
 - asyncio
+- Gunicorn
+- Uvicorn
+- WhiteNoise
+- Git and GitHub
+- Render
 
 ## Project Structure
 
 ```text
 skillhub/
-│
 ├── accounts/
+│   └── management/
 ├── courses/
+│   └── templatetags/
 ├── lessons/
 ├── discussions/
 ├── reviews/
 ├── config/
 ├── templates/
+│   ├── accounts/
+│   ├── courses/
+│   ├── discussions/
+│   ├── errors/
+│   ├── lessons/
+│   ├── partials/
+│   ├── registration/
+│   └── reviews/
+├── build.sh
+├── render.yaml
+├── requirements.txt
 ├── manage.py
 ├── README.md
 └── .gitignore
@@ -98,13 +116,13 @@ python3 -m venv .venv
 
 ### 3. Activate the virtual environment
 
-On macOS and Linux:
+macOS and Linux:
 
 ```bash
 source .venv/bin/activate
 ```
 
-On Windows:
+Windows:
 
 ```bash
 .venv\Scripts\activate
@@ -116,19 +134,55 @@ On Windows:
 python -m pip install -r requirements.txt
 ```
 
-### 5. Apply database migrations
+### 5. Configure environment variables
+
+Create your local environment file from the provided example.
+
+macOS and Linux:
+
+```bash
+cp .env.example .env
+```
+
+Windows:
+
+```bash
+copy .env.example .env
+```
+
+Open `.env` and configure the required values:
+
+```dotenv
+SECRET_KEY=your-generated-secret-key
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+CSRF_TRUSTED_ORIGINS=
+DATABASE_URL=
+```
+
+Environment variables:
+
+- `SECRET_KEY` – Django secret key. Generate a unique key for your environment.
+- `DEBUG` – Enables or disables Django debug mode.
+- `ALLOWED_HOSTS` – Comma-separated list of allowed hostnames.
+- `CSRF_TRUSTED_ORIGINS` – Optional trusted origins for HTTPS requests.
+- `DATABASE_URL` – Optional database connection URL. When empty, the application uses SQLite locally.
+
+Never commit your real `.env` file or expose secret credentials.
+
+### 6. Apply database migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### 6. Create an administrator account
+### 7. Create an administrator account
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### 7. Start the development server
+### 8. Start the development server
 
 ```bash
 python manage.py runserver
@@ -153,22 +207,48 @@ Run all automated tests:
 python manage.py test
 ```
 
-The project currently contains 28 automated tests covering user accounts, courses, enrollments, and asynchronous statistics.
+The project currently contains 28 automated tests covering user accounts, courses, enrollments, views, and asynchronous statistics.
 
 ## Django Admin
 
-Access the Django administration panel:
+Access the administration panel:
 
 http://127.0.0.1:8000/admin/
 
 Use the superuser credentials created during setup.
 
-## User Groups
+## User Groups and Permissions
 
 The project uses two main Django groups:
 
 - **Instructors** – permissions for managing courses and lessons.
 - **Students** – permissions for accessing learning content and participating in discussions and reviews.
+
+Groups and their permissions can be configured through Django Admin.
+
+## Deployment
+
+The application is deployed on Render using PostgreSQL.
+
+**Live application:**
+
+https://skillhub-hdz3.onrender.com
+
+**GitHub repository:**
+
+https://github.com/DenisRosenov/skillhub
+
+Deployment configuration is provided through:
+
+- `render.yaml`
+- `build.sh`
+- Environment variables configured in Render.
+
+Production uses PostgreSQL through `DATABASE_URL`, while local development defaults to SQLite.
+
+The deployment uses Gunicorn with Uvicorn workers and WhiteNoise for static file serving.
+
+Note: Render's free service has resource and storage limitations. Uploaded media files require persistent or external storage for long-term production use.
 
 ## Error Handling
 
@@ -181,11 +261,11 @@ Custom error templates are provided for:
 
 ## Future Improvements
 
-- PostgreSQL database integration.
-- Celery background task processing.
-- Cloud deployment.
-- Additional API endpoints.
-- More automated tests.
+- Celery-based background task processing.
+- Additional REST API endpoints.
+- External persistent media storage.
+- Expanded automated test coverage.
+- Additional learning and community features.
 
 ## Author
 
