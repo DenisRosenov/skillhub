@@ -1,11 +1,19 @@
 
-
 from django import forms
 
 from .models import Review
 
 
 class ReviewForm(forms.ModelForm):
+
+    course = forms.CharField(
+        label='Course',
+        required=False,
+        disabled=True,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control'
+        })
+    )
 
     class Meta:
         model = Review

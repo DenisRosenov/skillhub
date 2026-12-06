@@ -30,6 +30,11 @@ class ReviewCreateView(
             is_published=True
         )
 
+    def get_initial(self):
+        initial = super().get_initial()
+        initial['course'] = self.get_course().title
+        return initial
+
     def form_valid(self, form):
         course = self.get_course()
 
